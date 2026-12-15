@@ -26,7 +26,7 @@
 - [x] 文档 / 链接 / 生成目录一致性检查：`python scripts/check_docs.py` 通过，20 份文档、12 张卡片、35 个文件。
 - [x] 桌面、移动端、离线直开浏览器功能检查：搜索、空结果、分类、排序、详情、复制、移动端菜单/筛选、`file://` 直开均通过；页面异常 0。
 - [x] 大文件守卫正 / 负向检查：6 项 Python 测试通过；工作区元数据检查通过；阈值为 314,572,800 字节。
-- [x] Git diff、提交、推送与远程文件核验：commit `5af856d` 已推送 `origin/main`；GitHub Actions `Validate knowledge base` 运行 `49486001872` 成功。
+- [x] Git diff、提交、推送与远程文件核验：`origin/main` 当前为 commit `6a27533`；GitHub Actions `Validate knowledge base` 运行 `49486856443` 成功。
 
 ## 验证边界与风险
 
