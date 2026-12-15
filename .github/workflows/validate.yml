@@ -1,0 +1,30 @@
+name: Validate knowledge base
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate metadata-only file size guard
+        run: |
+          python scripts/test_large_files.py
+          python scripts/check_large_files.py --working-tree --staged
+      - name: Rebuild and validate knowledge catalog
+        run: |
+          python scripts/build_catalog.py
+          python scripts/check_docs.py
+          git diff --exit-code -- web/catalog.js
+      - name: Check JavaScript syntax
+        run: |
+          node --check web/app.js
+          node --check web/catalog.js

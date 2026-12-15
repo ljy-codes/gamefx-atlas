@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f1ec">
+    <meta name="description" content="GameFX Atlas：可检索的 3D 游戏实时特效设计配方、AI 提示词和来源资料。">
+    <title>GameFX Atlas — 游戏特效图谱</title>
+    <link rel="icon" href="web/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="web/styles.css">
+    <script src="web/catalog.js" defer></script>
+    <script src="web/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#catalog">跳转到特效目录</a>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="GameFX Atlas 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">GameFX <b>Atlas</b></span>
+      </a>
+      <nav class="top-links" aria-label="主导航">
+        <a class="top-link top-link--active" href="#catalog">特效图谱 <span>12</span></a>
+        <a class="top-link" href="knowledge/README.md">知识文档</a>
+        <a class="top-link" href="knowledge/research/github-resources.md">GitHub 调研</a>
+        <a class="top-link top-link--github" href="https://github.com/ljy-codes/gamefx-atlas" target="_blank" rel="noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+      <button class="mobile-menu" id="mobile-menu" type="button" aria-label="显示知识库导航" aria-expanded="false">☰</button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> REAL-TIME VFX FIELD GUIDE <span class="eyebrow-version">VOL. 01</span></div>
+          <h1 id="hero-title">把游戏特效<br><em>做成可复现的知识。</em></h1>
+          <p>从一个玩法事件出发，拆解形状、时序、实现和验收。<br class="desktop-break">选一条配方，带进你的引擎与 Agent 工作流。</p>
+          <a class="hero-action" href="#catalog">浏览特效配方 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit hero-orbit--one"></div>
+          <div class="hero-orbit hero-orbit--two"></div>
+          <div class="hero-cross hero-cross--a"></div>
+          <div class="hero-cross hero-cross--b"></div>
+          <div class="hero-core"></div>
+          <div class="hero-shard hero-shard--one"></div>
+          <div class="hero-shard hero-shard--two"></div>
+          <div class="hero-shard hero-shard--three"></div>
+          <div class="hero-coordinate">FX / 001<br>IMPACT STUDY</div>
+          <div class="hero-caption"><span>PLAY<br>FEEDBACK</span><b>●</b><span>REALTIME<br>RENDERING</span></div>
+        </div>
+        <div class="hero-footer">
+          <span><b>12</b> 原创特效配方</span>
+          <span><b>04</b> 引擎方向</span>
+          <span><b>01</b> 离线知识库</span>
+          <span class="hero-status"><i></i> 配方未绑定引擎复现</span>
+        </div>
+      </section>
+
+      <section class="catalog-shell" id="catalog" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <div>
+            <div class="section-kicker">THE EFFECT LIBRARY <span>01 — 12</span></div>
+            <h2 id="catalog-title">特效配方 <span id="result-count">12</span></h2>
+            <p class="catalog-intro">按玩法事件、技术类型或引擎筛选。缩略图是概念示意；配方含步骤、参数和验收条件。</p>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">搜索特效配方</span>
+            <input id="search" type="search" placeholder="搜索：命中、轨迹、粒子…" autocomplete="off">
+            <kbd>Ctrl K</kbd>
+          </label>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="filters" id="filters" aria-label="特效筛选">
+            <div class="filter-group">
+              <h3>玩法事件 <span>EVENT</span></h3>
+              <div id="category-filters" class="filter-list"></div>
+            </div>
+            <div class="filter-group">
+              <h3>实现技术 <span>METHOD</span></h3>
+              <div id="technique-filters" class="filter-list filter-list--compact"></div>
+            </div>
+            <div class="filter-group">
+              <h3>游戏引擎 <span>ENGINE</span></h3>
+              <div id="engine-filters" class="engine-list"></div>
+            </div>
+            <div class="filter-note">
+              <span class="note-icon">i</span>
+              <p>这些是原创设计配方，不是已验证的引擎工程。打开卡片查看来源和验证边界。</p>
+            </div>
+          </aside>
+
+          <div class="results">
+            <div class="results-toolbar">
+              <div class="active-filters" id="active-filters" aria-live="polite"></div>
+              <button class="mobile-filter-button" id="mobile-filter-button" type="button" aria-expanded="false" aria-controls="filters">☷ 筛选</button>
+              <label class="sort-control">排序
+                <select id="sort">
+                  <option value="default">推荐顺序</option>
+                  <option value="easy">上手优先</option>
+                  <option value="complex">复杂度优先</option>
+                  <option value="title">名称 A–Z</option>
+                </select>
+              </label>
+            </div>
+            <div class="card-grid" id="card-grid" aria-live="polite"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span>∅</span>
+              <h3>没有找到匹配配方</h3>
+              <p>试试其他关键词，或清除当前筛选条件。</p>
+              <button type="button" class="button button--quiet" id="clear-empty">清除筛选</button>
+            </div>
+            <div class="catalog-end"><span></span> END OF CURRENT COLLECTION <span></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="knowledge-links" aria-labelledby="knowledge-title">
+        <div class="knowledge-heading">
+          <div class="section-kicker">FROM RECIPE TO REAL PROJECT <span>02 — 04</span></div>
+          <h2 id="knowledge-title">从配方，走到项目。</h2>
+        </div>
+        <div class="knowledge-grid">
+          <a class="knowledge-card" href="knowledge/workflows/ai-3d-game-production.md">
+            <span class="knowledge-number">02 / WORKFLOW</span>
+            <h3>AI 3D 游戏制作流程</h3>
+            <p>需求定义、灰盒、核心循环、资产和验证的阶段门禁。</p>
+            <span class="knowledge-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="knowledge-card" href="knowledge/graphics/vfx-playbook.md">
+            <span class="knowledge-number">03 / DESIGN</span>
+            <h3>游戏 VFX 设计手册</h3>
+            <p>从玩法信息出发，设计时序、形状、层次与性能降级。</p>
+            <span class="knowledge-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="knowledge-card" href="knowledge/prompts/3d-game-vfx.md">
+            <span class="knowledge-number">04 / PROMPT</span>
+            <h3>VFX Agent 提示词</h3>
+            <p>把配方交给编码 Agent，在现有工程中安全实现和验证。</p>
+            <span class="knowledge-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand brand--footer" href="./">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">GameFX <b>Atlas</b></span>
+      </a>
+      <p>为可读性、可复现性和诚实的验证状态而整理。</p>
+      <a href="CONTRIBUTING.md">贡献新配方 <span aria-hidden="true">↗</span></a>
+      <span class="footer-date">KNOWLEDGE SNAPSHOT · 2026.12.15</span>
+    </footer>
+
+    <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="关闭详情">×</button>
+      <div id="detail-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
