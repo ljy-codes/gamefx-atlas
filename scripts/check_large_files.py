@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -49,7 +50,7 @@ def inspect_working_tree(errors: list[str]) -> None:
             metadata = target.lstat()
         except FileNotFoundError:
             continue
-        if not target.is_symlink() and not target.is_dir():
+        if stat.S_ISREG(metadata.st_mode):
             report_large("Working tree", relative_path, metadata.st_size, errors)
 
 
@@ -76,7 +77,10 @@ def object_sizes(object_ids: Iterable[str]) -> list[tuple[str, str, int]]:
     )
     rows: list[tuple[str, str, int]] = []
     for line in output.splitlines():
-        oid, object_type, size_text = line.split()
+        parts = line.split()
+        if len(parts) != 3:
+            raise RuntimeError(f"Unexpected git cat-file metadata response: {line}")
+        oid, object_type, size_text = parts
         rows.append((oid, object_type, int(size_text)))
     return rows
 

@@ -56,8 +56,9 @@ def main() -> int:
         docs_count += 1
         text = path.read_text(encoding="utf-8-sig")
         if path.suffix == ".md":
-            # Example URLs in code fences are documentation, not actual links.
+            # Example URLs in code fences or inline code are documentation, not actual links.
             prose = re.sub(r"^```[^\n]*\n.*?^```[^\n]*$", "", text, flags=re.M | re.S)
+            prose = re.sub(r"`[^`\n]+`", "", prose)
             links = [(match.group(1) or match.group(2)) for match in MARKDOWN_LINK.finditer(prose)]
         else:
             parser = LocalHTMLLinks()
@@ -70,12 +71,18 @@ def main() -> int:
     cards = json.loads(data_path.read_text(encoding="utf-8"))
     expected = f"window.GAMEFX_CATALOG = {json.dumps(cards, ensure_ascii=False, separators=(',', ':'))};\n"
     generated_path = ROOT / "web" / "catalog.js"
-    if not generated_path.exists() or generated_path.read_text(encoding="utf-8") != expected:
-        errors.append("web/catalog.js is stale; run python scripts/build_catalog.py.")
+    if not generated_path.exists() or generated_path.read_bytes() != expected.encode("utf-8"):
+        errors.append("web/catalog.js is stale or uses non-LF line endings; run python scripts/build_catalog.py.")
     for card in cards:
         for source in card["sources"]:
             # Card URLs resolve relative to index.html at the repository root.
             check_link(ROOT / "index.html", source["url"], errors)
+
+    snapshot_path = ROOT / "data" / "github-snapshot.json"
+    if snapshot_path.exists():
+        snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+        if not isinstance(snapshot.get("repositories"), list) or not snapshot["repositories"]:
+            errors.append("data/github-snapshot.json: missing non-empty 'repositories' array.")
 
     for error in errors:
         print(f"ERROR: {error}")

@@ -75,6 +75,14 @@ class LargeFileGuardTests(unittest.TestCase):
             self.assertIn("--batch-check=%(objectname) %(objecttype) %(objectsize)", args[0])
             self.assertEqual(kwargs["input"], "abc\n")
 
+    def test_batch_check_raises_on_missing_object(self) -> None:
+        response = subprocess.CompletedProcess(
+            args=[], returncode=0, stdout="deadbeef missing\n", stderr=""
+        )
+        with patch("subprocess.run", return_value=response):
+            with self.assertRaises(RuntimeError):
+                guard.object_sizes(["deadbeef"])
+
 
 if __name__ == "__main__":
     unittest.main()

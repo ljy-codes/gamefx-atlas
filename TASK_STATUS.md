@@ -25,8 +25,9 @@
 
 - [x] 文档 / 链接 / 生成目录一致性检查：`python scripts/check_docs.py` 通过，20 份文档、12 张卡片、35 个文件。
 - [x] 桌面、移动端、离线直开浏览器功能检查：搜索、空结果、分类、排序、详情、复制、移动端菜单/筛选、`file://` 直开均通过；页面异常 0。
-- [x] 大文件守卫正 / 负向检查：6 项 Python 测试通过；工作区元数据检查通过；阈值为 314,572,800 字节。
-- [x] Git diff、提交、推送与远程文件核验：`origin/main` 当前为 commit `6a27533`；GitHub Actions `Validate knowledge base` 运行 `49486856443` 成功。
+- [x] 大文件守卫正 / 负向检查：7 项 Python 测试通过；工作区元数据检查通过；阈值为 314,572,800 字节。
+- [x] 上一轮基线提交与 CI 核验：`origin/main` 基线为 commit `6a27533`，GitHub Actions `Validate knowledge base` 运行 `49486856443` 成功。
+- [x] 本轮全仓库评审与整理：修复射线 CSS 选择器与死规则、弹窗顶层 Toast 遮挡、`#result-count` 溢出、移动端筛选栏折行；归一化 8 维技术筛选词表；对齐 GitHub 快照 Star 数与 Prompt ID；修复 Windows 构建脚本 LF 换行与严格 Schema 校验。
 
 ## 验证边界与风险
 
@@ -37,4 +38,6 @@
 
 ## 下一步
 
-完成实际检查并将具体结果更新到本文件。后续按同样字段新增真实引擎复现案例，保留环境、版本、操作步骤与证据。
+1. 为根目录原创文档与代码确定统一许可证（如 MIT / CC BY-SA 4.0，并与第三方素材边界区分）。
+2. 后续按 `knowledge/standards/entry-schema.md` 与 `quality-checklist.md` 新增真实引擎复现案例，补充环境、版本、操作步骤与实测证据。
+3. 视需要补充 `危险预警` 与 `状态与环境` 分类的特效配方卡。

@@ -13,14 +13,14 @@ API 原始字段摘要与搜索词保存在 [`data/github-snapshot.json`](../../
 |---|---|---:|---|---|
 | A | [op7418/guizang-game-skill](https://github.com/op7418/guizang-game-skill) | 593 | 以实际浏览器 3D 动作游戏《雾锁山门》说明 Agent 制作流程，覆盖从素材、动作、战斗手感与特效到打包；分享了单文件和移动端的经验。仓库声明 Skill 为 AGPL-3.0。 | 作者明确说明 Skill 完整走过的案例有限；演示游戏内容另有版权，不随 Skill 许可证开放。需要素材服务或预算时先核实费用与条款。适合研究具体踩坑和特效流程，不应把项目自述当作独立复现结论。 |
 | A | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | 3,780 | 专注可玩 Three.js 网页游戏的 Agent Skills，涉及玩法、美术、UI、QA 和可选 AI 资产生成。仓库标注 MIT。 | 需要查看其当前 Skill 文件和工具依赖；Star 与作者展示不能代替本地验证。 |
-| A | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | 15,347 | 维护多个游戏引擎的 Agent Skill 目录和路由器。README 在检查时标注 82 skills、12 engines，并包括 Game Loop 和试玩优化方向。仓库标注 Apache-2.0。 | 目录是发现和任务路由入口；每个下游 Skill 有自己的版本、兼容性、外部工具与许可边界。 |
+| A | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | 15,351 | 维护多个游戏引擎的 Agent Skill 目录和路由器。README 在检查时标注 82 skills、12 engines，并包括 Game Loop 和试玩优化方向。仓库标注 Apache-2.0。 | 目录是发现和任务路由入口；每个下游 Skill 有自己的版本、兼容性、外部工具与许可边界。 |
 | A | [888wing/pixel-vfx-codex](https://github.com/888wing/pixel-vfx-codex) | 195 | 交互式像素风 VFX 编目，包含可调效果、分阶段效果组合和不同镜头；适合研究效果目录、参数控件和“一份定义，多种观察角度”的展示方式。已读取根 LICENSE，声明 MIT 并附上游 notices。 | 重点是像素风 / 2D / 2.5D 表现。GitHub API 显示 `NOASSERTION`，不能由此推断没有许可；其 LICENSE 明确区分上游代码与网站 UI、媒体、音乐的范围。 |
 | A | [TripoGrowthLab/vibe-gaming-interactive-playbook](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook) | 20 | 示例把需求澄清、灰盒、试玩、修玩法与替换 3D 资产分阶段；和“先验证可玩性，再精修外观”的路线一致。LICENSE 声明原创提示词、示例代码、资产清单与文档适用 MIT。 | 3D 模型、商标与第三方依赖不属于该授权范围；实际生成资产按服务条款和账户权限确认。 |
 | B | [gokayfem/reference-to-game](https://github.com/gokayfem/reference-to-game) | 437 | 将图像、视频、模型和文字参考转成可玩游戏，提供四个 Three.js 案例和视觉一致性检查；适合研究参考图如何转成风格约束和证据。仓库标注 MIT。 | 展示案例不等于受控基准或逐一复现本库内容；原始参考、生成素材的再使用权单独核实。 |
-| B | [flowith-ai/awesome-gpt-6.3-astra](https://github.com/flowith-ai/awesome-gpt-6.3-astra) | 319 | 大型 AI 生成作品目录，记录原作者帖子、作品预览和部分制作方式，可研究案例来源溯源和发现流程。根目录声明 CC0。 | 清单许可不覆盖每个被收录的作品、提示词、图片、视频或第三方资产。展示案例也不意味着提示词已复现。 |
+| B | [flowith-ai/awesome-gpt-6.3-astra](https://github.com/flowith-ai/awesome-gpt-6.3-astra) | 322 | 大型 AI 生成作品目录，记录原作者帖子、作品预览和部分制作方式，可研究案例来源溯源和发现流程。根目录声明 CC0。 | 清单许可不覆盖每个被收录的作品、提示词、图片、视频或第三方资产。展示案例也不意味着提示词已复现。 |
 | B | [TripoGrowthLab/awesome-3d-prompts](https://github.com/TripoGrowthLab/awesome-3d-prompts) | 56 | 汇集 3D 场景、游戏和资产类提示词；能发现输入与原帖入口。LICENSE 声明原创工具与编辑文档为 MIT。 | 第三方提示词、引用、预览图片、视频、链接项目与资产保留原权利。还需区分作者提供的原 Prompt 和整理者按来源改写的 brief；逐条确认。 |
 | B | [htdt/godogen](https://github.com/htdt/godogen) | 7,689 | 面向游戏制作 Agent 的引擎指南和资产生成 Skill；README 包含 Three.js 等引擎陷阱、截图捕获与素材工具信息。仓库标注 MIT。 | 上游 README 说明项目已从早期详细工作流转向更小的 building blocks；不要套用旧版教程或默认外部 AI 资产服务免费。 |
-| B | [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) | 12,847 | 244 个像素特效以小段代码表达，并提供 Agent Skill；适合研究特效的参数化和快速预览。仓库标注 MIT。 | 属于像素 / 2D 特效参考，不是 Three.js、Unity 或 Unreal 3D VFX 技术方案。 |
+| B | [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) | 12,852 | 244 个像素特效以小段代码表达，并提供 Agent Skill；适合研究特效的参数化和快速预览。仓库标注 MIT。 | 属于像素 / 2D 特效参考，不是 Three.js、Unity 或 Unreal 3D VFX 技术方案。 |
 | B | [sebnado/worldbuild-bench](https://github.com/sebnado/worldbuild-bench) | 9 | 采用固定 brief 和测试流程比较 AI 生成 3D 网页游戏；其价值在于提示“能渲染、能构建、好不好玩”是不同问题。仓库标注 MIT。 | 小型公开基准不能说明所有游戏任务或模型的总体表现；读者应查看实际样本、脚本和评测限制。 |
 | B | [Bingeljell/image-to-3dlab](https://github.com/Bingeljell/image-to-3dlab) | 1,441 | 开源的本地 3D 资产生成 / 整理工作流；README 说明目标是生成、清理、绑定、动画并记录资产许可，仓库标注 Apache-2.0。 | 属于资产流水线，不是游戏特效库；GPU、模型权重、导出格式、系统需求与具体素材许可应按当前版本验证。 |
 | B | [chongdashu/vibejam-starter-pack](https://github.com/chongdashu/vibejam-starter-pack) | 157 | 收录 Three.js / Phaser Agent Skills、starter 项目和提示词，可参考如何把示范工程、技能说明和模板放在同一仓库。 | GitHub API 未检测到根许可证；复用代码、模型和图片前需确认各自的许可。 |
@@ -38,7 +38,7 @@ API 原始字段摘要与搜索词保存在 [`data/github-snapshot.json`](../../
 | Unity | [Visual Effect Graph package manual](https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@latest) | 节点式 GPU VFX 工作流和版本文档 |
 | Unreal Engine | [Overview of Niagara Effects](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-engine) | Niagara 系统、发射器与模块 |
 | Godot | [GPUParticles3D](https://docs.godotengine.org/en/stable/classes/class_gpuparticles3d.html) | GPU 粒子生命周期、发射器、Trail 属性 |
-| Godot | [Particle shaders](https://docs.godotengine.org/en/4.8/tutorials/shaders/shader_reference/particle_shader.html) | 自定义粒子着色器与粒子状态 |
+| Godot | [Particle shaders](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/particle_shader.html) | 自定义粒子着色器与粒子状态 |
 
 ## 对本知识库的取舍
 

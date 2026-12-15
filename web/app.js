@@ -28,7 +28,7 @@
           <i class="visual-orbit"></i><i class="visual-orbit visual-orbit--two"></i>
           <i class="visual-ring"></i><i class="visual-ring visual-ring--outer"></i>
           <i class="visual-core"></i>
-          ${rays ? '<i class="visual-ray"></i><i class="visual-ray"></i><i class="visual-ray"></i><i class="visual-ray"></i>' : ""}
+          ${rays ? '<i class="visual-ray visual-ray--1"></i><i class="visual-ray visual-ray--2"></i><i class="visual-ray visual-ray--3"></i><i class="visual-ray visual-ray--4"></i>' : ""}
         </span>
       </div>`;
   }
@@ -193,19 +193,22 @@
       </div>`;
     $("#detail-dialog").showModal();
     const copyButton = $("[data-copy-prompt]", content);
-    copyButton.addEventListener("click", () => copyPrompt(card.prompt));
+    copyButton.addEventListener("click", () => copyPrompt(card.prompt, copyButton));
   }
 
   let toastTimer;
   function showToast(message) {
     const toast = $("#toast");
+    const dialog = $("#detail-dialog");
+    const host = dialog && dialog.open ? dialog : document.body;
+    if (toast.parentElement !== host) host.append(toast);
     toast.textContent = message;
     toast.classList.add("is-visible");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 1900);
   }
 
-  async function copyPrompt(text) {
+  async function copyPrompt(text, triggerButton = null) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
@@ -222,6 +225,13 @@
         const copied = document.execCommand("copy");
         area.remove();
         if (!copied) throw new Error("Clipboard unavailable");
+      }
+      if (triggerButton) {
+        triggerButton.textContent = "已复制";
+        clearTimeout(triggerButton._resetTimer);
+        triggerButton._resetTimer = setTimeout(() => {
+          triggerButton.textContent = "复制提示词";
+        }, 1600);
       }
       showToast("提示词已复制");
     } catch {
@@ -249,6 +259,10 @@
   });
   $("#clear-empty").addEventListener("click", clearFilters);
   $("#dialog-close").addEventListener("click", () => $("#detail-dialog").close());
+  $("#detail-dialog").addEventListener("close", () => {
+    const toast = $("#toast");
+    if (toast && toast.parentElement !== document.body) document.body.append(toast);
+  });
   $("#detail-dialog").addEventListener("click", (event) => {
     if (event.target === $("#detail-dialog")) $("#detail-dialog").close();
   });
@@ -260,13 +274,38 @@
     const open = $(".top-links").classList.toggle("is-open");
     event.currentTarget.setAttribute("aria-expanded", String(open));
   });
+  $$(".top-links a").forEach((link) => {
+    link.addEventListener("click", () => {
+      $(".top-links").classList.remove("is-open");
+      $("#mobile-menu").setAttribute("aria-expanded", "false");
+    });
+  });
   document.addEventListener("keydown", (event) => {
+    const dialog = $("#detail-dialog");
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      if (dialog && dialog.open) return;
       event.preventDefault();
       $("#search").focus();
+      return;
+    }
+    if (event.key === "Escape" && (!dialog || !dialog.open)) {
+      if ($(".top-links").classList.contains("is-open")) {
+        $(".top-links").classList.remove("is-open");
+        $("#mobile-menu").setAttribute("aria-expanded", "false");
+      }
     }
   });
 
+  function syncCatalogCounters() {
+    const total = String(cards.length);
+    const paddedTotal = total.padStart(2, "0");
+    const paddedEngines = String(engines.length).padStart(2, "0");
+    $$("[data-catalog-count]").forEach((el) => { el.textContent = total; });
+    $$("[data-engine-count]").forEach((el) => { el.textContent = paddedEngines; });
+    $$("[data-catalog-range]").forEach((el) => { el.textContent = cards.length ? `01 — ${paddedTotal}` : "00"; });
+  }
+
+  syncCatalogCounters();
   renderFilterButtons();
   renderCards();
 })();

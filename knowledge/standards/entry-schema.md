@@ -61,7 +61,7 @@ VFX 浏览页使用以下结构。编辑 `data/fx-cards.json` 后运行 `python 
   "englishTitle": "English title",
   "category": "玩法事件类别",
   "event": "明确的玩法触发事件",
-  "techniques": ["网格", "粒子"],
+  "techniques": ["网格 / 几何", "粒子"],
   "engines": ["Three.js", "Unity", "Unreal", "Godot"],
   "complexity": 1,
   "visual": "burst",
@@ -79,4 +79,6 @@ VFX 浏览页使用以下结构。编辑 `data/fx-cards.json` 后运行 `python 
 }
 ```
 
-`visual` 与 `accent` 是浏览页支持的展示样式名称，不是技术分类。新增展示样式时需同步维护 `web/styles.css`。每张卡片至少附一个与 API、工作流、原始案例或本库检查标准有关的来源。
+`techniques` 建议优先复用现有受控词表，以保持侧边栏筛选聚合度：`粒子`、`材质 / Shader`、`网格 / 几何`、`轨迹 / 残影`、`时序控制`、`表面交互`、`光照与屏幕`、`事件与音频`。
+
+`visual` 与 `accent` 是浏览页支持的展示样式名称，不是技术分类。当前 `scripts/build_catalog.py` 校验 `visual` 属于 `arc / burst / charge / lightning / pickup / projectile / puff / ring / shield / trail / ultimate`，`accent` 属于 `blue / coral / cyan / gold / green / orange / red / sand / violet`；新增展示样式时需同步维护 `web/styles.css` 与校验白名单。每张卡片至少附一个与 API、工作流、原始案例或本库检查标准有关的来源。
